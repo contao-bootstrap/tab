@@ -4,7 +4,7 @@ Contao-Bootstrap Tab Component
 [![Version](http://img.shields.io/packagist/v/contao-bootstrap/tab.svg?style=for-the-badge&label=Latest)](http://packagist.org/packages/contao-bootstrap/tab)
 [![GitHub issues](https://img.shields.io/github/issues/contao-bootstrap/tab.svg?style=for-the-badge&logo=github)](https://github.com/contao-bootstrap/tab/issues)
 [![License](http://img.shields.io/packagist/l/contao-bootstrap/tab.svg?style=for-the-badge&label=License)](http://packagist.org/packages/contao-bootstrap/tab)
-[![Build Status](https://img.shields.io/github/workflow/status/contao-bootstrap/tab/contao-bootrap-tab?logo=githubactions&logoColor=%23fff&style=for-the-badge)](https://github.com/contao-bootstrap/tab/actions)
+[![Code Quality Diagnostics](https://img.shields.io/github/actions/workflow/status/contao-bootstrap/tab/diagnostics.yml?branch=master&style=for-the-badge&logo=githubactions&logoColor=%23fff&label=Diagnostics)](https://github.com/contao-bootstrap/tab/actions/workflows/diagnostics.yml)
 [![Downloads](http://img.shields.io/packagist/dt/contao-bootstrap/tab.svg?style=for-the-badge&label=Downloads)](http://packagist.org/packages/contao-bootstrap/tab)
 
 This extension provides Bootstrap integration into Contao.

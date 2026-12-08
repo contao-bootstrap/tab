@@ -1,6 +1,71 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+3.0.7 (2026-12-08)
+------------------
+
+[Full Changelog](https://github.com/contao-bootstrap/tab/compare/3.0.6...3.0.7)
+
+### Changed
+
+ - Support doctrine/dbal 4. The minimum version of doctrine/dbal 3 is 3.10.
+ - Require netzmacht/contao-toolkit ^4.0.
+
+### Fixed
+
+ - Conflict with terminal42/escargot 1.6.0, which requires the Composer plugin terminal42/contao-build-tools
+   and aborts the installation.
+
+3.0.6 (2026-07-03)
+------------------
+
+[Full Changelog](https://github.com/contao-bootstrap/tab/compare/3.0.5...3.0.6)
+
+### Fixed
+
+ - Make the parent relations listener public, so it can be used as callback
+   ([#25](https://github.com/contao-bootstrap/tab/issues/25))
+
+3.0.5 (2026-06-05)
+------------------
+
+[Full Changelog](https://github.com/contao-bootstrap/tab/compare/3.0.4...3.0.5)
+
+### Changed
+
+ - Require PHP 8.2 and Contao ^5.3, support Symfony 7.4.
+ - Register services and listeners with YAML configuration and PHP attributes.
+
+3.0.4 (2025-12-09)
+------------------
+
+[Full Changelog](https://github.com/contao-bootstrap/tab/compare/3.0.3...3.0.4)
+
+### Changed
+
+ - Use the `DcaManager` interface instead of the concrete implementation.
+
+3.0.3 (2025-12-09)
+------------------
+
+[Full Changelog](https://github.com/contao-bootstrap/tab/compare/3.0.2...3.0.3)
+
+### Changed
+
+ - Support Symfony 7.
+
+3.0.2 (2025-04-25)
+------------------
+
+[Full Changelog](https://github.com/contao-bootstrap/tab/compare/3.0.1...3.0.2)
+
+### Changed
+
+ - Require Contao ^4.13 or ^5.3.
+
 3.0.1 (2024-01-26)
 ------------------
 
