@@ -15,9 +15,6 @@ use Netzmacht\Contao\Toolkit\Dca\DcaManager;
 use Netzmacht\Contao\Toolkit\Dca\Definition;
 
 use function array_unique;
-use function assert;
-use function is_int;
-use function is_string;
 use function time;
 
 /**
@@ -64,7 +61,7 @@ final class ParentFixContentParentRelationsListener
         $childTables = (array) $definition->get(['config', 'ctable'], []);
         $columns     = $this->repositoryManager
             ->getConnection()
-            ->getSchemaManager()
+            ->createSchemaManager()
             ->listTableColumns($definition->getName());
 
         /** @psalm-suppress RiskyTruthyFalsyComparison */
@@ -76,7 +73,7 @@ final class ParentFixContentParentRelationsListener
             $childTables[] = $definition->getName();
         }
 
-        $schemaManager = $this->repositoryManager->getConnection()->getSchemaManager();
+        $schemaManager = $this->repositoryManager->getConnection()->createSchemaManager();
 
         foreach (array_unique($childTables) as $childTable) {
             if (! $schemaManager->tablesExist([$childTable])) {
@@ -188,8 +185,7 @@ final class ParentFixContentParentRelationsListener
                 ->setParameter('ptable', $definition->getName());
         }
 
-        $result = $queryBuilder->execute();
-        assert(! is_string($result) && ! is_int($result));
+        $result = $queryBuilder->executeQuery();
 
         return $result->fetchFirstColumn();
     }

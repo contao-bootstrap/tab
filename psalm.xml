@@ -5,13 +5,6 @@
     </projectFiles>
 
     <issueHandlers>
-        <DeprecatedMethod>
-            <errorLevel type="suppress">
-                <referencedMethod name="Doctrine\DBAL\Connection::getSchemaManager"/>
-                <referencedMethod name="Doctrine\DBAL\Query\QueryBuilder::execute"/>
-            </errorLevel>
-        </DeprecatedMethod>
-
         <UndefinedMagicPropertyFetch>
             <errorLevel type="suppress">
                 <referencedProperty name="Contao\DataContainer::$currentPid"/>
