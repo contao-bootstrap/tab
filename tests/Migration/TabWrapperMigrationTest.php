@@ -225,7 +225,12 @@ final class TabWrapperMigrationTest extends LegacyTabAreaTestCase
         $result = $migration->run();
 
         self::assertSame($before, $this->allRows());
-        self::assertStringContainsString('tab area ' . $startId . ' (tl_article/1) skipped', $result->getMessage());
+        self::assertStringContainsString(
+            'tab area ' . $startId . ' (tl_article/1) skipped: hidden, protected or scheduled tab elements, '
+            . 'overlapping areas, ambiguous sorting or too long values',
+            $result->getMessage(),
+        );
+        self::assertStringNotContainsString('2 tabs, 2 sections', $result->getMessage());
     }
 
     public function testSkipsEmptyDropdown(): void

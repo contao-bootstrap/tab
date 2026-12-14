@@ -92,12 +92,11 @@ final class TabWrapperMigration extends AbstractMigration
 
             if (! $area->isMigratable()) {
                 $skipped[] = sprintf(
-                    'tab area %s (%s/%s) skipped: %s tabs, %s sections',
+                    'tab area %s (%s/%s) skipped: %s',
                     $area->startId,
                     $area->ptable,
                     $area->pid,
-                    $area->leafCount(),
-                    count($area->sections),
+                    $this->skipReason($area),
                 );
                 continue;
             }
@@ -116,6 +115,16 @@ final class TabWrapperMigration extends AbstractMigration
         );
 
         return $this->createResult(true, implode("\n", [$summary, ...$messages, ...$skipped]));
+    }
+
+    private function skipReason(LegacyTabArea $area): string
+    {
+        if (! $area->wellFormed) {
+            return 'hidden, protected or scheduled tab elements, overlapping areas, ambiguous sorting'
+                . ' or too long values';
+        }
+
+        return sprintf('%s tabs, %s sections', $area->leafCount(), count($area->sections));
     }
 
     /** @return list<string> */

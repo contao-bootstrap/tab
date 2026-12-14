@@ -60,11 +60,21 @@ The migration keeps the ids of the tabs, so links to a tab (`#…`) keep working
    is enabled, their start element shows the notice "Not migratable: n tabs, m sections" in the backend. Fix the area
    and run the migration again.
  - Areas whose start, separator or end element is invisible, protected, shown to guests only or scheduled (show
-   from/until) are not migrated either, because the migration would change what visitors see. They show the same
-   notice.
+   from/until) are not migrated either, because the migration would change what visitors see. The same applies to
+   overlapping areas, separators or end elements outside of their area, elements sharing a sorting value with a tab
+   element and titles or ids longer than 255 characters. Their start element shows the notice "Not migratable:
+   hidden, protected or scheduled tab elements, overlapping areas, ambiguous sorting or too long values".
  - Custom templates of the legacy elements are not applied to the new elements. The migration removes the custom
    templates of the start, separator and end elements and lists each affected element. Port your template
    adjustments manually.
+
+Tab ids
+-------
+
+The id of a tab is taken from its CSS ID. Without a CSS ID it is generated from the title. If several tabs of a tab
+component share the same title, the generated ids are suffixed by their position among the visible tabs. As the
+visible tabs can differ, e.g. for guests and logged in members, such an id can differ as well. Set an explicit CSS ID
+for tabs you want to link to (`#…`).
 
 Deprecated
 ----------

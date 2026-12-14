@@ -152,10 +152,16 @@ final class LegacyTabAreaCollector
     private function isAlwaysVisible(array $row): bool
     {
         return ! $row['invisible']
-            && (string) $row['start'] === ''
-            && (string) $row['stop'] === ''
+            && $this->isEmptyTimestamp($row['start'])
+            && $this->isEmptyTimestamp($row['stop'])
             && ! $row['protected']
             && ! $row['guests'];
+    }
+
+    /** Contao stores "no value" of the start and stop columns as an empty string or 0. */
+    private function isEmptyTimestamp(mixed $value): bool
+    {
+        return $value === null || $value === '' || $value === '0' || $value === 0;
     }
 
     /**

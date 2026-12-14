@@ -17,7 +17,8 @@ $GLOBALS['TL_LANG']['CTE']['bs_tab_dropdown']['1']  = 'Dropdown-Menü innerhalb 
 $GLOBALS['TL_LANG']['CTE']['bs_tab_pane']['0']      = 'Tab';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_pane']['1']      = 'Ein einzelner Tab mit eigenem Inhalt.';
 
-$GLOBALS['TL_LANG']['MSC']['bs_tab_not_migratable'] = 'Nicht migrierbar: %d Tabs, %d Bereiche';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_not_migratable']           = 'Nicht migrierbar: %d Tabs, %d Bereiche';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_not_migratable_structure'] = 'Nicht migrierbar: versteckte, geschützte oder zeitgesteuerte Tab-Elemente, überlappende Bereiche, nicht eindeutige Sortierung oder zu lange Werte';
 
 $GLOBALS['TL_LANG']['MSC']['bs_tab_start']                         = 'Start';
 $GLOBALS['TL_LANG']['MSC']['bs_tab_hint_empty_dropdown']           = 'Dropdown „%s“ enthält keine sichtbaren Tabs';

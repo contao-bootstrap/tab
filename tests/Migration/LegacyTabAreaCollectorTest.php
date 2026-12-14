@@ -203,6 +203,21 @@ final class LegacyTabAreaCollectorTest extends LegacyTabAreaTestCase
         self::assertFalse($area->isMigratable());
     }
 
+    public function testZeroScheduleValuesAreTreatedAsEmpty(): void
+    {
+        $startId = $this->start([['', 'One'], ['', 'Two']], data: ['start' => '0', 'stop' => '0']);
+        $this->text();
+        $this->separator($startId, data: ['start' => '0', 'stop' => '0']);
+        $this->text();
+        $this->end($startId, data: ['start' => '0', 'stop' => '0']);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertTrue($area->wellFormed);
+        self::assertTrue($area->isMigratable());
+    }
+
     public function testHiddenContentElementsDoNotPreventMigration(): void
     {
         $startId = $this->start([['', 'One']]);

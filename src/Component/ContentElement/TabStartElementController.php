@@ -109,9 +109,14 @@ final class TabStartElementController extends AbstractTabElementController
             return null;
         }
 
-        $area = $this->areaCollector->forStart($model->id);
+        /** @psalm-suppress RedundantCastGivenDocblockType - the id is not guaranteed to be an integer */
+        $area = $this->areaCollector->forStart((int) $model->id);
         if ($area === null || $area->isMigratable()) {
             return null;
+        }
+
+        if (! $area->wellFormed) {
+            return $this->translate('MSC.bs_tab_not_migratable_structure');
         }
 
         return $this->translate('MSC.bs_tab_not_migratable', [$area->leafCount(), count($area->sections)]);
