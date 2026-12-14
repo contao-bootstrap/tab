@@ -11,6 +11,12 @@
     flex-direction: column;
 }
 
+/* The display rules of the navigation and the panes would override the hidden attribute otherwise. */
+[data-bs-preview="tabs"] [data-bs-preview-subnav][hidden],
+[data-bs-preview="tabs"] .bs-preview-tabs-pane[hidden] {
+    display: none;
+}
+
 .bs-preview-tabs-nav {
     display: flex;
     flex-wrap: wrap;

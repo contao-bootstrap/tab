@@ -22,6 +22,17 @@ final class TabSchemaBuilderTest extends TestCase
         self::assertTrue($schema['entries'][1]['start']);
     }
 
+    public function testDecodesInputEncodedTitles(): void
+    {
+        $schema = $this->build(
+            [$this->dropdown(2, 'A &amp; B', [$this->pane(3, 'Preise &#40;netto&#41;', true)])],
+        );
+
+        self::assertSame('A & B', $schema['entries'][0]['title']);
+        self::assertSame('Preise (netto)', $schema['entries'][0]['children'][0]['title']);
+        self::assertSame(['A & B', 'Preise (netto)'], $schema['path']);
+    }
+
     public function testFallsBackToFirstPane(): void
     {
         $schema = $this->build([$this->pane(1, 'A'), $this->pane(2, 'B')]);

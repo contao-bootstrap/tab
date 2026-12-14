@@ -174,11 +174,15 @@ final class TabSchemaBuilder
         return [$shown['dropdown']['title'], $shown['pane']['title']];
     }
 
-    /** @param array<string, mixed> $row */
+    /**
+     * The title as plain text. It is stored input encoded, the template escapes it.
+     *
+     * @param array<string, mixed> $row
+     */
     private function title(array $row): string
     {
         $title = $row['bs_tab_title'] ?? '';
 
-        return is_string($title) ? $title : '';
+        return is_string($title) ? PlainText::fromInputEncoded($title) : '';
     }
 }

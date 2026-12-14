@@ -30,6 +30,16 @@ final class TabHintsTest extends TestCase
         );
     }
 
+    public function testEmptyDropdownHintDecodesTitle(): void
+    {
+        $rows = [$this->dropdown(2, 'Preise &#40;netto&#41;', [])];
+
+        self::assertSame(
+            [['key' => 'MSC.bs_tab_hint_empty_dropdown', 'args' => ['Preise (netto)']]],
+            $this->hints($rows)->forElement(10),
+        );
+    }
+
     public function testHiddenDropdownYieldsNoEmptyHint(): void
     {
         $rows = [$this->pane(1), $this->dropdown(2, 'More', [], false)];

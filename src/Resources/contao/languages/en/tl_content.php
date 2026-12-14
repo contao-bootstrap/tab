@@ -28,5 +28,5 @@ $GLOBALS['TL_LANG']['tl_content']['bs_tab_nav_class'][0]      = 'Tab navigation 
 $GLOBALS['TL_LANG']['tl_content']['bs_tab_nav_class'][1]      = 'Custom css classes for the tab navigation element. Default is <em>nav-tabs</em>.';
 $GLOBALS['TL_LANG']['tl_content']['bs_tab_title'][0]          = 'Title';
 $GLOBALS['TL_LANG']['tl_content']['bs_tab_title'][1]          = 'The title is shown in the tab navigation.';
-$GLOBALS['TL_LANG']['tl_content']['bs_tab_active'][0]         = 'Active';
-$GLOBALS['TL_LANG']['tl_content']['bs_tab_active'][1]         = 'Show this tab when the page is loaded.';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_active'][0]         = 'Start tab';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_active'][1]         = 'This tab is open when the page is loaded. If several are marked, the first one is used.';

@@ -10,6 +10,7 @@ use Contao\CoreBundle\Fragment\Reference\ContentElementReference;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use ContaoBootstrap\Core\Helper\ColorRotate;
 use ContaoBootstrap\Core\Preview\PreviewMode;
+use ContaoBootstrap\Tab\Preview\PlainText;
 use ContaoBootstrap\Tab\Preview\TabHints;
 use ContaoBootstrap\Tab\Preview\TabSchemaBuilder;
 use Netzmacht\Contao\Toolkit\View\Assets\AssetsManager;
@@ -82,23 +83,35 @@ abstract class AbstractTabWildcardElementController extends AbstractContentEleme
             return $this->getFrontendResponse($template, $model);
         }
 
-        $template->set('title', $this->getTitle($model));
+        $hints = $this->getHints($model);
+
+        // Titles are stored input encoded. Decode them, the templates escape the output.
+        $template->set('title', PlainText::fromInputEncoded($this->getTitle($model)));
         $template->set('color', $this->colorRotate->getColor('ce:' . $model->id));
-        $template->set('hints', $this->getHints($model));
+        $template->set('hints', $hints);
 
         if (! $this->previewMode->isSchemaEnabled()) {
             $template->setName('backend/tab_wildcard');
 
+            if ($hints !== []) {
+                $this->addStylesheets();
+            }
+
             return $template->getResponse();
         }
 
-        $this->assetsManager->addStylesheets(
-            ['contao_bootstrap_core::css/preview.css', 'contao_bootstrap_tab::css/preview.css'],
-        );
+        $this->addStylesheets();
 
         $template->set('preview_interactive', $this->previewMode->isInteractive());
 
         return $this->getSchemaResponse($template, $model);
+    }
+
+    private function addStylesheets(): void
+    {
+        $this->assetsManager->addStylesheets(
+            ['contao_bootstrap_core::css/preview.css', 'contao_bootstrap_tab::css/preview.css'],
+        );
     }
 
     /** @return list<ContentElementReference> */

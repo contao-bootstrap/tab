@@ -10,7 +10,8 @@ use function count;
  * Detects configuration problems of a tab structure which are not visible in the static schema.
  *
  * A hint is returned as translation key of the MSC domain together with the arguments of the message, so the caller
- * is responsible for the translation.
+ * is responsible for the translation. Titles passed as arguments are decoded plain text (they are stored input
+ * encoded), so the output has to be escaped.
  *
  * @psalm-import-type TreeLeaf from TabTreeSource
  * @psalm-import-type TreeRow from TabTreeSource
@@ -54,7 +55,7 @@ final class TabHints
             }
 
             if ($row['published'] && $this->visiblePanes($row['children']) === []) {
-                $hints[] = ['key' => self::EMPTY_DROPDOWN, 'args' => [$row['title']]];
+                $hints[] = ['key' => self::EMPTY_DROPDOWN, 'args' => [PlainText::fromInputEncoded($row['title'])]];
             }
 
             $starts = count($this->startPanes($row['children']));
@@ -88,7 +89,7 @@ final class TabHints
             return [];
         }
 
-        return [['key' => self::EMPTY_DROPDOWN, 'args' => [$title]]];
+        return [['key' => self::EMPTY_DROPDOWN, 'args' => [PlainText::fromInputEncoded($title)]]];
     }
 
     /**

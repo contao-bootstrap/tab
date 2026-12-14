@@ -12,10 +12,66 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
+use function substr_count;
+
 final class TabSchemaTemplateTest extends TestCase
 {
     public function testStartBadgeIsTranslatedInsideMacro(): void
     {
+        $pane = ['id' => 1, 'kind' => 'pane', 'title' => 'A', 'start' => true, 'children' => [], 'fragments' => []];
+
+        $html = $this->render([$pane], 1, ['A']);
+
+        self::assertStringContainsString('<span class="bs-preview-badge">Begin</span>', $html);
+        self::assertStringNotContainsString('MSC.bs_tab_start', $html);
+    }
+
+    public function testStartButtonsCarryStartMarker(): void
+    {
+        $first    = ['id' => 1, 'kind' => 'pane', 'title' => 'A', 'start' => false, 'children' => [], 'fragments' => []];
+        $start    = ['id' => 3, 'kind' => 'pane', 'title' => 'C', 'start' => true, 'children' => [], 'fragments' => []];
+        $dropdown = [
+            'id'        => 2,
+            'kind'      => 'dropdown',
+            'title'     => 'D',
+            'start'     => true,
+            'children'  => [$start],
+            'fragments' => [],
+        ];
+
+        $html = $this->render([$first, $dropdown], 3, ['D', 'C'], true);
+
+        self::assertMatchesRegularExpression('/<button[^>]*data-bs-preview-dropdown="2"[^>]*data-bs-preview-start/', $html);
+        self::assertMatchesRegularExpression(
+            '/<button[^>]*role="tab"[^>]*data-bs-preview-pane="3"[^>]*data-bs-preview-start/',
+            $html,
+        );
+        self::assertDoesNotMatchRegularExpression('/data-bs-preview-pane="1"[^>]*data-bs-preview-start/', $html);
+        self::assertSame(2, substr_count($html, 'data-bs-preview-start'));
+    }
+
+    public function testDecodedTitlesAreEscapedOnce(): void
+    {
+        $pane = ['id' => 1, 'kind' => 'pane', 'title' => 'A & B', 'start' => false, 'children' => [], 'fragments' => []];
+
+        $html = $this->render([$pane], 1, ['A & B'], false, 'Tabs & more');
+
+        self::assertStringContainsString('A &amp; B</button>', $html);
+        self::assertStringContainsString('Tabs &amp; more', $html);
+        self::assertStringNotContainsString('&amp;amp;', $html);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $entries
+     * @param list<string>               $path
+     */
+    private function render(
+        array $entries,
+        int $shownId,
+        array $path,
+        bool $interactive = false,
+        string $title = 'T',
+    ): string {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
         $translator->addResource('array', ['MSC.bs_tab_start' => 'Begin'], 'en', 'contao_default');
@@ -27,24 +83,19 @@ final class TabSchemaTemplateTest extends TestCase
         $twig->addExtension(new TranslationExtension($translator));
         $twig->addFunction(new TwigFunction('bs_preview_child', static fn (): string => ''));
 
-        $pane = ['id' => 1, 'kind' => 'pane', 'title' => 'A', 'start' => true, 'children' => [], 'fragments' => []];
-
-        $html = $twig->render(
+        return $twig->render(
             '@Contao/backend/tab_schema.html.twig',
             [
-                'title'               => 'T',
+                'title'               => $title,
                 'color'               => 'red',
                 'hints'               => [],
-                'entries'             => [$pane],
-                'shownId'             => 1,
-                'path'                => ['A'],
-                'preview_interactive' => false,
+                'entries'             => $entries,
+                'shownId'             => $shownId,
+                'path'                => $path,
+                'preview_interactive' => $interactive,
                 'navPosition'         => 'before',
                 'vertical'            => false,
             ],
         );
-
-        self::assertStringContainsString('<span class="bs-preview-badge">Begin</span>', $html);
-        self::assertStringNotContainsString('MSC.bs_tab_start', $html);
     }
 }
