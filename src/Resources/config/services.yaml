@@ -57,3 +57,11 @@ services:
             - '@ContaoBootstrap\Tab\Preview\TabSchemaBuilder'
             - '@ContaoBootstrap\Tab\Preview\TabHints'
             - '@netzmacht.contao_toolkit.assets_manager'
+
+    ContaoBootstrap\Tab\Preview\Twig\TabPreviewExtension: ~
+
+    ContaoBootstrap\Tab\Preview\Twig\TabPreviewRuntime:
+        arguments:
+            - '@contao.twig.fragment_runtime'
+            - '@ContaoBootstrap\Core\View\Twig\PreviewRuntime'
+            - '@ContaoBootstrap\Core\Preview\PreviewContainerRegistry'

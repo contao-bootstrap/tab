@@ -10,7 +10,7 @@
   {% if renderAll or pane.id == shownId %}
     <div class="bs-preview-tabs-pane" data-bs-preview-pane="{{ pane.id }}"{% if pane.id != shownId %} hidden{% endif %}>
       {% for child in pane.fragments %}
-        {{ bs_preview_child(child) }}
+        {{ bs_tab_preview_content(child) }}
       {% endfor %}
     </div>
   {% endif %}
