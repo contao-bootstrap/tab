@@ -1,10 +1,8 @@
-{% trans_default_domain 'contao_default' %}
-
 {% macro button(pane, shownId) %}
   {% set selected = pane.id == shownId %}
   <button type="button" role="tab" class="bs-preview-tab{% if selected %} active{% endif %}" data-bs-preview-pane="{{ pane.id }}" aria-selected="{{ selected ? 'true' : 'false' }}">
     {{- pane.title -}}
-    {%- if pane.start %} <span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans }}</span>{% endif -%}
+    {%- if pane.start %} <span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans({}, 'contao_default') }}</span>{% endif -%}
   </button>
 {% endmacro %}
 
@@ -33,7 +31,7 @@
           {% set open = shownId in entry.children|map(child => child.id) %}
           <button type="button" class="bs-preview-tab bs-preview-tab-dropdown{% if open %} active{% endif %}" data-bs-preview-dropdown="{{ entry.id }}" aria-expanded="{{ open ? 'true' : 'false' }}" aria-haspopup="true">
             {{- entry.title }} ▾
-            {%- if entry.start %} <span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans }}</span>{% endif -%}
+            {%- if entry.start %} <span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans({}, 'contao_default') }}</span>{% endif -%}
           </button>
         {% else %}
           {{ tabs.button(entry, shownId) }}
