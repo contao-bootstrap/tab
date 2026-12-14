@@ -26,3 +26,7 @@ $GLOBALS['TL_LANG']['tl_content']['bs_tabs_type']['0']         = 'Typ';
 $GLOBALS['TL_LANG']['tl_content']['bs_tabs_type']['1']         = 'Ein Eintrag kann als Dropdown-Menu erzeugt werden. Die folgenden Elemente müssen dann als Kind-Elemente erzeugt werden.';
 $GLOBALS['TL_LANG']['tl_content']['bs_tabs_type']['child']     = 'Kind-Element';
 $GLOBALS['TL_LANG']['tl_content']['bs_tabs_type']['dropdown']  = 'Dropdown-Menu';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_title']['0']         = 'Titel';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_title']['1']         = 'Die Bezeichnung wird in der Tab-Navigation angezeigt.';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_active']['0']        = 'Aktiv';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_active']['1']        = 'Diesen Tab beim Laden der Seite anzeigen.';

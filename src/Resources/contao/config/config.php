@@ -2,7 +2,11 @@
 
 declare(strict_types=1);
 
-// Wrapper settings
-$GLOBALS['TL_WRAPPERS']['start'][]     = 'bs_tab_start';
-$GLOBALS['TL_WRAPPERS']['separator'][] = 'bs_tab_separator';
-$GLOBALS['TL_WRAPPERS']['stop'][]      = 'bs_tab_end';
+use Contao\System;
+
+// Wrapper settings of the legacy flat elements
+if (System::getContainer()->getParameter('contao_bootstrap.tab.enable_legacy_elements')) {
+    $GLOBALS['TL_WRAPPERS']['start'][]     = 'bs_tab_start';
+    $GLOBALS['TL_WRAPPERS']['separator'][] = 'bs_tab_separator';
+    $GLOBALS['TL_WRAPPERS']['stop'][]      = 'bs_tab_end';
+}

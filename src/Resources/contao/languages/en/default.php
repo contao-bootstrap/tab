@@ -14,3 +14,9 @@ $GLOBALS['TL_LANG']['CTE']['bs_tab_end'][0]       = 'Tab end';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_end'][1]       = 'End-element of the Bootstrap Tab';
 
 $GLOBALS['TL_LANG']['ERR']['bsTabParentMissing'] = 'Parent tab is not configured.';
+$GLOBALS['TL_LANG']['CTE']['bs_tab_wrapper'][0]  = 'Tabs';
+$GLOBALS['TL_LANG']['CTE']['bs_tab_wrapper'][1]  = 'Tab component with nested tabs.';
+$GLOBALS['TL_LANG']['CTE']['bs_tab_dropdown'][0] = 'Tab dropdown';
+$GLOBALS['TL_LANG']['CTE']['bs_tab_dropdown'][1] = 'Dropdown menu inside the tab navigation.';
+$GLOBALS['TL_LANG']['CTE']['bs_tab_pane'][0]     = 'Tab';
+$GLOBALS['TL_LANG']['CTE']['bs_tab_pane'][1]     = 'A single tab with its own content.';

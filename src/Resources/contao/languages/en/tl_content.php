@@ -26,3 +26,7 @@ $GLOBALS['TL_LANG']['tl_content']['bs_tab_content_class'][0]  = 'Wrapper css cla
 $GLOBALS['TL_LANG']['tl_content']['bs_tab_content_class'][1]  = 'Custom css classes applied to the <em>tab-content</em> wrapper.';
 $GLOBALS['TL_LANG']['tl_content']['bs_tab_nav_class'][0]      = 'Tab navigation css class';
 $GLOBALS['TL_LANG']['tl_content']['bs_tab_nav_class'][1]      = 'Custom css classes for the tab navigation element. Default is <em>nav-tabs</em>.';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_title'][0]          = 'Title';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_title'][1]          = 'The title is shown in the tab navigation.';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_active'][0]         = 'Active';
+$GLOBALS['TL_LANG']['tl_content']['bs_tab_active'][1]         = 'Show this tab when the page is loaded.';

@@ -6,6 +6,30 @@ declare(strict_types=1);
  * Palettes
  */
 
+$GLOBALS['TL_DCA']['tl_content']['metapalettes']['bs_tab_wrapper'] = [
+    'type'      => ['type', 'bs_tab_name', 'headline'],
+    'config'    => ['bs_tab_nav_position', 'bs_tab_fade', 'bs_grid'],
+    'template'  => [':hide', 'customTpl'],
+    'protected' => [':hide', 'protected'],
+    'expert'    => [':hide', 'guests', 'cssID', 'bs_tab_content_class', 'bs_tab_nav_class'],
+    'invisible' => ['invisible', 'start', 'stop'],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['metapalettes']['bs_tab_dropdown'] = [
+    'type'      => ['type', 'bs_tab_title'],
+    'protected' => [':hide', 'protected'],
+    'expert'    => [':hide', 'guests', 'cssID'],
+    'invisible' => ['invisible', 'start', 'stop'],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['metapalettes']['bs_tab_pane'] = [
+    'type'      => ['type', 'bs_tab_title'],
+    'config'    => ['bs_tab_active'],
+    'protected' => [':hide', 'protected'],
+    'expert'    => [':hide', 'guests', 'cssID'],
+    'invisible' => ['invisible', 'start', 'stop'],
+];
+
 $GLOBALS['TL_DCA']['tl_content']['metapalettes']['bs_tab_start'] = [
     'type'      => ['headline', 'type', 'bs_tab_name'],
     'config'    => ['bs_tabs', 'bs_tab_nav_position', 'bs_tab_fade', 'bs_grid'],
@@ -129,4 +153,18 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['bs_tab_nav_class'] = [
     'inputType' => 'text',
     'eval'      => ['tl_class' => 'w50', 'maxlength' => 64],
     'sql'       => "varchar(64) NOT NULL default ''",
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['bs_tab_title'] = [
+    'exclude'   => true,
+    'inputType' => 'text',
+    'eval'      => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
+    'sql'       => "varchar(255) NOT NULL default ''",
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['bs_tab_active'] = [
+    'exclude'   => true,
+    'inputType' => 'checkbox',
+    'eval'      => ['tl_class' => 'w50 m12'],
+    'sql'       => "char(1) NOT NULL default ''",
 ];
