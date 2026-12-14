@@ -51,6 +51,15 @@ abstract class AbstractTabWildcardElementController extends AbstractContentEleme
         return [];
     }
 
+    /**
+     * Whether the schema renders the content of every pane, not only the shown one. Without the interactive preview
+     * the other panes are rendered hidden.
+     */
+    protected function rendersAllPanes(): bool
+    {
+        return false;
+    }
+
     /** Renders the schema of the nested panes and dropdowns. */
     protected function getSchemaResponse(FragmentTemplate $template, ContentModel $model): Response
     {
@@ -103,6 +112,7 @@ abstract class AbstractTabWildcardElementController extends AbstractContentEleme
         $this->addStylesheets();
 
         $template->set('preview_interactive', $this->previewMode->isInteractive());
+        $template->set('render_all_panes', $this->rendersAllPanes());
 
         return $this->getSchemaResponse($template, $model);
     }

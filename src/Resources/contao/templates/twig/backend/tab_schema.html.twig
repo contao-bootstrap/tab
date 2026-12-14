@@ -6,8 +6,8 @@
   </button>
 {% endmacro %}
 
-{% macro pane(pane, shownId, interactive) %}
-  {% if interactive or pane.id == shownId %}
+{% macro pane(pane, shownId, renderAll) %}
+  {% if renderAll or pane.id == shownId %}
     <div class="bs-preview-tabs-pane" data-bs-preview-pane="{{ pane.id }}"{% if pane.id != shownId %} hidden{% endif %}>
       {% for child in pane.fragments %}
         {{ bs_preview_child(child) }}
@@ -51,6 +51,8 @@
   </div>
 {% endset %}
 
+{% set render_panes = preview_interactive or render_all_panes|default(false) %}
+
 {% set content %}
   <div class="bs-preview-tabs-content">
     {% if path|length > 1 %}
@@ -59,10 +61,10 @@
     {% for entry in entries %}
       {% if entry.kind == 'dropdown' %}
         {% for child in entry.children %}
-          {{ tabs.pane(child, shownId, preview_interactive) }}
+          {{ tabs.pane(child, shownId, render_panes) }}
         {% endfor %}
       {% else %}
-        {{ tabs.pane(entry, shownId, preview_interactive) }}
+        {{ tabs.pane(entry, shownId, render_panes) }}
       {% endif %}
     {% endfor %}
   </div>

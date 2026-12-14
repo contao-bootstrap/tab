@@ -54,17 +54,26 @@ final class TabDropdownElementControllerTest extends TestCase
         self::assertSame([], $template->get('hints'));
     }
 
+    public function testSchemaRendersAllPanes(): void
+    {
+        $template = $this->renderWildcard(self::createStub(AssetsManager::class), 'More', schemaEnabled: true);
+
+        self::assertSame('backend/tab_schema', $template->getName());
+        self::assertTrue($template->get('render_all_panes'));
+    }
+
     /** @param list<array<string, mixed>> $children */
     private function renderWildcard(
         AssetsManager $assetsManager,
         string $title,
         array $children = [],
+        bool $schemaEnabled = false,
     ): FragmentTemplate {
         $treeSource = self::createStub(TabTreeSource::class);
         $treeSource->method('children')->willReturn($children);
 
         $previewMode = self::createStub(PreviewMode::class);
-        $previewMode->method('isSchemaEnabled')->willReturn(false);
+        $previewMode->method('isSchemaEnabled')->willReturn($schemaEnabled);
 
         $controller = new TabDropdownElementController(
             new ColorRotate(),
@@ -94,6 +103,8 @@ final class TabDropdownElementControllerTest extends TestCase
             'content_element/bs_tab_dropdown',
             static fn (FragmentTemplate $template, Response|null $response): Response => $response ?? new Response(),
         );
+
+        $template->set('nested_fragments', []);
 
         $request = new Request(attributes: ['_scope' => 'backend']);
 

@@ -50,6 +50,22 @@ final class TabSchemaTemplateTest extends TestCase
         self::assertSame(2, substr_count($html, 'data-bs-preview-start'));
     }
 
+    public function testStaticSchemaRendersOnlyTheShownPane(): void
+    {
+        $html = $this->render($this->twoPanes(), 1, ['A']);
+
+        self::assertSame(1, substr_count($html, 'class="bs-preview-tabs-pane"'));
+        self::assertStringNotContainsString('<div class="bs-preview-tabs-pane" data-bs-preview-pane="2"', $html);
+    }
+
+    public function testRenderAllPanesRendersTheOtherPanesHidden(): void
+    {
+        $html = $this->render($this->twoPanes(), 1, ['A'], renderAllPanes: true);
+
+        self::assertMatchesRegularExpression('/<div class="bs-preview-tabs-pane" data-bs-preview-pane="1">/', $html);
+        self::assertMatchesRegularExpression('/<div class="bs-preview-tabs-pane" data-bs-preview-pane="2" hidden>/', $html);
+    }
+
     public function testDecodedTitlesAreEscapedOnce(): void
     {
         $pane = ['id' => 1, 'kind' => 'pane', 'title' => 'A & B', 'start' => false, 'children' => [], 'fragments' => []];
@@ -59,6 +75,15 @@ final class TabSchemaTemplateTest extends TestCase
         self::assertStringContainsString('A &amp; B</button>', $html);
         self::assertStringContainsString('Tabs &amp; more', $html);
         self::assertStringNotContainsString('&amp;amp;', $html);
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function twoPanes(): array
+    {
+        return [
+            ['id' => 1, 'kind' => 'pane', 'title' => 'A', 'start' => false, 'children' => [], 'fragments' => []],
+            ['id' => 2, 'kind' => 'pane', 'title' => 'B', 'start' => false, 'children' => [], 'fragments' => []],
+        ];
     }
 
     /**
@@ -71,6 +96,7 @@ final class TabSchemaTemplateTest extends TestCase
         array $path,
         bool $interactive = false,
         string $title = 'T',
+        bool $renderAllPanes = false,
     ): string {
         $translator = new Translator('en');
         $translator->addLoader('array', new ArrayLoader());
@@ -93,6 +119,7 @@ final class TabSchemaTemplateTest extends TestCase
                 'shownId'             => $shownId,
                 'path'                => $path,
                 'preview_interactive' => $interactive,
+                'render_all_panes'    => $renderAllPanes,
                 'navPosition'         => 'before',
                 'vertical'            => false,
             ],

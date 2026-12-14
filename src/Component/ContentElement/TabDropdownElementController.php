@@ -29,6 +29,15 @@ final class TabDropdownElementController extends AbstractTabWildcardElementContr
         return $this->hints->forDropdown((int) $model->id, $this->getTitle($model));
     }
 
+    /**
+     * The child view of the tab wrapper shows a single pane of the dropdown preview, so every pane is rendered.
+     */
+    #[Override]
+    protected function rendersAllPanes(): bool
+    {
+        return true;
+    }
+
     #[Override]
     protected function getFrontendResponse(FragmentTemplate $template, ContentModel $model): Response
     {
