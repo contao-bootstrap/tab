@@ -24,8 +24,8 @@
     border-bottom: 1px solid var(--bs-preview-border);
 }
 
-/* The panes of a dropdown open as a menu below the dropdown button. The backend preview positions it relative to
-   the viewport (position: fixed), as Contao's list items clip their overflow. */
+/* The panes of a dropdown open as a menu below the dropdown button. Contao's preview container clips its content
+   (contain: paint), so the backend preview moves the open menu to the document body and positions it there. */
 .bs-preview-tabs-navigation {
     position: relative;
 }
