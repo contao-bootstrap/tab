@@ -65,7 +65,8 @@ final class LegacyTabAreaCollector
         $startId    = (int) $start['id'];
         $navigation = Navigation::fromSerialized((string) $start['bs_tabs'], (string) $startId);
         $rows       = $this->connection->fetchAllAssociative(
-            'SELECT id, type, sorting, bs_tab_parent FROM tl_content
+            'SELECT id, type, sorting, bs_tab_parent, customTpl, invisible, start, stop, protected, guests
+             FROM tl_content
              WHERE pid = :pid AND ptable = :ptable AND sorting >= :sorting AND id != :id
              ORDER BY sorting, id',
             [
@@ -83,12 +84,25 @@ final class LegacyTabAreaCollector
         $types        = [];
         $parents      = [];
         $boundaries   = [(int) $start['sorting']];
+        $templates    = [];
+        $visible      = $this->isAlwaysVisible($start);
 
         foreach ($rows as $row) {
             $elementId           = (int) $row['id'];
             $types[$elementId]   = (string) $row['type'];
             $parents[$elementId] = (int) $row['bs_tab_parent'];
             $isOwnElement        = $parents[$elementId] === $startId;
+
+            if (
+                $isOwnElement
+                && ($types[$elementId] === self::TYPE_END || $types[$elementId] === self::TYPE_SEPARATOR)
+            ) {
+                $visible = $visible && $this->isAlwaysVisible($row);
+
+                if ((string) $row['customTpl'] !== '') {
+                    $templates[$elementId] = (string) $row['customTpl'];
+                }
+            }
 
             if ($isOwnElement && $types[$elementId] === self::TYPE_END) {
                 $endId        = $elementId;
@@ -109,7 +123,8 @@ final class LegacyTabAreaCollector
 
         $sections[] = $section;
 
-        $wellFormed = $this->hasUniqueBoundaries($boundaries, $rows, (int) $start['sorting'])
+        $wellFormed = $visible
+            && $this->hasUniqueBoundaries($boundaries, $rows, (int) $start['sorting'])
             && $this->hasNoStrayElements($startId, $separatorIds, $endId)
             && $this->hasBalancedSections($sections, $types, $parents)
             && $this->fitsIntoColumns($navigation);
@@ -124,7 +139,23 @@ final class LegacyTabAreaCollector
             $endId,
             (string) $start['customTpl'],
             $wellFormed,
+            $templates,
         );
+    }
+
+    /**
+     * The legacy frontend skips hidden, protected or scheduled start, separator and end elements, which changes the
+     * assignment of content to tabs. Migrating such an area would change what visitors see.
+     *
+     * @param array<string, mixed> $row
+     */
+    private function isAlwaysVisible(array $row): bool
+    {
+        return ! $row['invisible']
+            && (string) $row['start'] === ''
+            && (string) $row['stop'] === ''
+            && ! $row['protected']
+            && ! $row['guests'];
     }
 
     /**

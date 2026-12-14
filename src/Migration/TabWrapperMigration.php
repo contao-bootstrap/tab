@@ -104,17 +104,7 @@ final class TabWrapperMigration extends AbstractMigration
 
             $this->connection->transactional(fn () => $this->migrateArea($area));
 
-            if ($area->customTpl === '') {
-                continue;
-            }
-
-            $messages[] = sprintf(
-                'start element %s (%s/%s): custom template %s removed',
-                $area->startId,
-                $area->ptable,
-                $area->pid,
-                $area->customTpl,
-            );
+            $messages = [...$messages, ...$this->removedTemplateMessages($area)];
         }
 
         $summary = sprintf(
@@ -126,6 +116,33 @@ final class TabWrapperMigration extends AbstractMigration
         );
 
         return $this->createResult(true, implode("\n", [$summary, ...$messages, ...$skipped]));
+    }
+
+    /** @return list<string> */
+    private function removedTemplateMessages(LegacyTabArea $area): array
+    {
+        $templates = $area->elementTemplates;
+        if ($area->customTpl !== '') {
+            $templates = [$area->startId => $area->customTpl] + $templates;
+        }
+
+        $messages = [];
+        foreach ($templates as $elementId => $template) {
+            $messages[] = sprintf(
+                '%s element %s (%s/%s): custom template %s removed',
+                match ($elementId) {
+                    $area->startId => 'start',
+                    $area->endId => 'end',
+                    default => 'separator',
+                },
+                $elementId,
+                $area->ptable,
+                $area->pid,
+                $template,
+            );
+        }
+
+        return $messages;
     }
 
     private function hasRequiredSchema(): bool

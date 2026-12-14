@@ -6,6 +6,7 @@ namespace ContaoBootstrap\Tab\Tests\Migration;
 
 use ContaoBootstrap\Tab\Migration\LegacyTabArea;
 use ContaoBootstrap\Tab\Migration\LegacyTabAreaCollector;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function str_repeat;
 
@@ -167,5 +168,50 @@ final class LegacyTabAreaCollectorTest extends LegacyTabAreaTestCase
         self::assertInstanceOf(LegacyTabArea::class, $area);
         self::assertSame(1, $area->leafCount());
         self::assertFalse($area->isMigratable());
+    }
+
+    /**
+     * @return iterable<string, array{0: 'start'|'separator'|'end', 1: array<string, string>}>
+     */
+    public static function hiddenElements(): iterable
+    {
+        yield 'invisible start' => ['start', ['invisible' => '1']];
+        yield 'protected start' => ['start', ['protected' => '1']];
+        yield 'invisible separator' => ['separator', ['invisible' => '1']];
+        yield 'scheduled separator (start)' => ['separator', ['start' => '1700000000']];
+        yield 'scheduled separator (stop)' => ['separator', ['stop' => '1700000000']];
+        yield 'guests separator' => ['separator', ['guests' => '1']];
+        yield 'protected end' => ['end', ['protected' => '1']];
+        yield 'scheduled end' => ['end', ['stop' => '1700000000']];
+    }
+
+    /** @param array<string, string> $data */
+    #[DataProvider('hiddenElements')]
+    public function testHiddenTabElementMakesAreaNotMigratable(string $element, array $data): void
+    {
+        $startId = $this->start([['', 'One'], ['', 'Two']], data: $element === 'start' ? $data : []);
+        $this->text();
+        $this->separator($startId, data: $element === 'separator' ? $data : []);
+        $this->text();
+        $this->end($startId, data: $element === 'end' ? $data : []);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertSame(2, $area->leafCount());
+        self::assertCount(2, $area->sections);
+        self::assertFalse($area->isMigratable());
+    }
+
+    public function testHiddenContentElementsDoNotPreventMigration(): void
+    {
+        $startId = $this->start([['', 'One']]);
+        $this->element('text', data: ['invisible' => '1', 'protected' => '1', 'start' => '1700000000']);
+        $this->end($startId);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertTrue($area->isMigratable());
     }
 }

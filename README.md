@@ -59,8 +59,12 @@ The migration keeps the ids of the tabs, so links to a tab (`#…`) keep working
    sections between the start, separator and end elements. Other areas are kept as they are. As long as the migration
    is enabled, their start element shows the notice "Not migratable: n tabs, m sections" in the backend. Fix the area
    and run the migration again.
+ - Areas whose start, separator or end element is invisible, protected, shown to guests only or scheduled (show
+   from/until) are not migrated either, because the migration would change what visitors see. They show the same
+   notice.
  - Custom templates of the legacy elements are not applied to the new elements. The migration removes the custom
-   template of the start element and lists each affected element. Port your template adjustments manually.
+   templates of the start, separator and end elements and lists each affected element. Port your template
+   adjustments manually.
 
 Deprecated
 ----------

@@ -36,7 +36,11 @@ CREATE TABLE tl_content (
     bs_tab_active CHAR(1) NOT NULL DEFAULT '',
     cssID VARCHAR(255) NOT NULL DEFAULT '',
     customTpl VARCHAR(64) NOT NULL DEFAULT '',
-    invisible CHAR(1) NOT NULL DEFAULT ''
+    invisible CHAR(1) NOT NULL DEFAULT '',
+    start VARCHAR(10) NOT NULL DEFAULT '',
+    stop VARCHAR(10) NOT NULL DEFAULT '',
+    protected CHAR(1) NOT NULL DEFAULT '',
+    guests CHAR(1) NOT NULL DEFAULT ''
 )
 SQL,
         );
@@ -61,14 +65,16 @@ SQL,
         return $this->element('bs_tab_start', $pid, $ptable, ['bs_tabs' => serialize($definition), ...$data]);
     }
 
-    protected function separator(int $startId, int $pid = 1, string $ptable = 'tl_article'): int
+    /** @param array<string, mixed> $data */
+    protected function separator(int $startId, int $pid = 1, string $ptable = 'tl_article', array $data = []): int
     {
-        return $this->element('bs_tab_separator', $pid, $ptable, ['bs_tab_parent' => $startId]);
+        return $this->element('bs_tab_separator', $pid, $ptable, ['bs_tab_parent' => $startId, ...$data]);
     }
 
-    protected function end(int $startId, int $pid = 1, string $ptable = 'tl_article'): int
+    /** @param array<string, mixed> $data */
+    protected function end(int $startId, int $pid = 1, string $ptable = 'tl_article', array $data = []): int
     {
-        return $this->element('bs_tab_end', $pid, $ptable, ['bs_tab_parent' => $startId]);
+        return $this->element('bs_tab_end', $pid, $ptable, ['bs_tab_parent' => $startId, ...$data]);
     }
 
     protected function text(int $pid = 1, string $ptable = 'tl_article'): int

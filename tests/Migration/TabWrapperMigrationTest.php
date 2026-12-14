@@ -186,6 +186,48 @@ final class TabWrapperMigrationTest extends LegacyTabAreaTestCase
         );
     }
 
+    public function testReportsCustomTemplatesOfSeparatorsAndEnd(): void
+    {
+        $startId     = $this->start([['', 'One'], ['', 'Two']], 5, 'tl_news');
+        $this->text(5, 'tl_news');
+        $separatorId = $this->separator($startId, 5, 'tl_news', ['customTpl' => 'ce_bs_tab_separator_custom']);
+        $this->text(5, 'tl_news');
+        $endId = $this->end($startId, 5, 'tl_news', ['customTpl' => 'ce_bs_tab_end_custom']);
+
+        $result = $this->migration()->run();
+
+        self::assertFalse($this->row($separatorId));
+        self::assertFalse($this->row($endId));
+        self::assertStringContainsString(
+            'separator element ' . $separatorId . ' (tl_news/5): custom template ce_bs_tab_separator_custom removed',
+            $result->getMessage(),
+        );
+        self::assertStringContainsString(
+            'end element ' . $endId . ' (tl_news/5): custom template ce_bs_tab_end_custom removed',
+            $result->getMessage(),
+        );
+        self::assertStringNotContainsString('start element', $result->getMessage());
+    }
+
+    public function testSkipsAreaWithInvisibleSeparator(): void
+    {
+        $startId = $this->start([['', 'One'], ['', 'Two']]);
+        $this->text();
+        $this->separator($startId, data: ['invisible' => '1']);
+        $this->text();
+        $this->end($startId);
+
+        $before    = $this->allRows();
+        $migration = $this->migration();
+
+        self::assertFalse($migration->shouldRun());
+
+        $result = $migration->run();
+
+        self::assertSame($before, $this->allRows());
+        self::assertStringContainsString('tab area ' . $startId . ' (tl_article/1) skipped', $result->getMessage());
+    }
+
     public function testSkipsEmptyDropdown(): void
     {
         $startId = $this->start([['', 'One'], ['dropdown', 'Empty'], ['', 'Two']]);

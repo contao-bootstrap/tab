@@ -13,11 +13,14 @@ use function count;
 final readonly class LegacyTabArea
 {
     /**
-     * @param list<list<int>> $sections     Element ids of each content section, ordered by sorting.
-     * @param list<int>       $separatorIds Ids of the separators of the area.
-     * @param int|null        $endId        Id of the end element, null if the area is not closed.
-     * @param bool            $wellFormed   False if the area can't be mapped unambiguously (overlapping or stray
-     *                                      tab elements, ambiguous sorting, values exceeding the new columns).
+     * @param list<list<int>>    $sections         Element ids of each content section, ordered by sorting.
+     * @param list<int>          $separatorIds     Ids of the separators of the area.
+     * @param int|null           $endId            Id of the end element, null if the area is not closed.
+     * @param bool               $wellFormed       False if the area can't be mapped unambiguously (overlapping or
+     *                                             stray tab elements, ambiguous sorting, values exceeding the new
+     *                                             columns, hidden, protected or scheduled start, separator or end
+     *                                             elements).
+     * @param array<int, string> $elementTemplates Custom templates of the separators and the end element by id.
      */
     public function __construct(
         public int $startId,
@@ -29,6 +32,7 @@ final readonly class LegacyTabArea
         public int|null $endId,
         public string $customTpl,
         public bool $wellFormed = true,
+        public array $elementTemplates = [],
     ) {
     }
 
