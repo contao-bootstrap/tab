@@ -5,3 +5,21 @@ services:
     ContaoBootstrap\Tab\Migration\TabsGroupIndexMigration:
         arguments:
             - '@database_connection'
+
+    ContaoBootstrap\Tab\View\Tab\NestedNavigationBuilder:
+        arguments:
+            - '@contao.framework'
+
+    ContaoBootstrap\Tab\Component\ContentElement\TabWrapperElementController:
+        arguments:
+            - '@contao_bootstrap.core.helper.color_rotate'
+            - '@ContaoBootstrap\Tab\View\Tab\NestedNavigationBuilder'
+            - '@?contao_bootstrap.grid.grid_provider'
+
+    ContaoBootstrap\Tab\Component\ContentElement\TabDropdownElementController:
+        arguments:
+            - '@contao_bootstrap.core.helper.color_rotate'
+
+    ContaoBootstrap\Tab\Component\ContentElement\TabPaneElementController:
+        arguments:
+            - '@contao_bootstrap.core.helper.color_rotate'

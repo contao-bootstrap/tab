@@ -1,0 +1,44 @@
+{% if navigation %}
+<ul class="nav {{ navClass ?: 'nav-tabs' }}" role="tablist">
+  {% for item in navigation.items %}
+    {% if item.items is defined %}
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle {% if item.active %} active{% endif %}"
+         href="#{{ item.cssId }}"
+         id="{{ item.navCssId }}"
+         data-bs-toggle="dropdown"
+         role="button"
+         aria-haspopup="true"
+         aria-expanded="false">
+        {{ item.title }}
+      </a>
+      <div class="dropdown-menu">
+        {% for child in item.items %}
+        <a class="dropdown-item"
+           href="#{{ child.cssId }}"
+           id="{{ child.navCssId }}"
+           data-bs-toggle="tab"
+           role="tab"
+           aria-controls="{{ child.cssId }}"
+           aria-selected="{{ child.active ? 'true' : 'false' }}">
+          {{ child.title }}
+        </a>
+        {% endfor %}
+      </div>
+    </li>
+    {% else %}
+    <li class="nav-item">
+      <a class="nav-link{% if item.active %} active{% endif %}"
+         href="#{{ item.cssId }}"
+         id="{{ item.navCssId }}"
+         data-bs-toggle="tab"
+         role="tab"
+         aria-controls="{{ item.cssId }}"
+         aria-selected="{{ item.active ? 'true' : 'false' }}">
+        {{ item.title }}
+      </a>
+    </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endif %}

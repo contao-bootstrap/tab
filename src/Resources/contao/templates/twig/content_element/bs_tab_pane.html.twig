@@ -1,0 +1,13 @@
+{% set tab = properties|default({}) %}
+{% set classes = ['tab-pane', tab.tab_fade|default(false) ? 'fade', tab.tab_fade|default(false) and tab.tab_active|default(false) ? 'show', tab.tab_active|default(false) ? 'active', element_css_classes|default('')]|filter(c => c) %}
+{% set attributes = attrs()
+  .addClass(classes)
+  .setIfExists('id', tab.tab_css_id|default(null))
+  .set('role', 'tabpanel')
+  .setIfExists('aria-labelledby', tab.tab_nav_css_id|default(null))
+  .mergeWith(attributes|default) %}
+<div {{ attributes }}>
+  {% for fragment in nested_fragments %}
+    {{ content_element(fragment) }}
+  {% endfor %}
+</div>
