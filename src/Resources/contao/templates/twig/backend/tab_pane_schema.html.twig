@@ -4,6 +4,6 @@
     {% if start %}<span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans({}, 'contao_default') }}</span>{% endif %}
   </div>
   {% for child in children %}
-    {{ bs_tab_preview_content(child) }}
+    {{ bs_preview_child(child) }}
   {% endfor %}
 </div>

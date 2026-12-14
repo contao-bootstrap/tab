@@ -142,12 +142,3 @@
 .bs-preview-tab-pane-head {
     padding: 2px 4px;
 }
-
-/* Real backend preview of an element inside a tab pane. */
-.bs-preview-tab-element {
-    padding: 2px 4px;
-}
-
-.bs-preview-tab-element + .bs-preview-tab-element {
-    border-top: 1px dashed var(--bs-preview-border);
-}

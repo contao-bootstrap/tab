@@ -145,7 +145,7 @@ final class TabSchemaTemplateTest extends TestCase
 
         $twig = new Environment($loader);
         $twig->addExtension(new TranslationExtension($translator));
-        $twig->addFunction(new TwigFunction('bs_tab_preview_content', static fn (): string => ''));
+        $twig->addFunction(new TwigFunction('bs_preview_child', static fn (): string => ''));
 
         return $twig->render(
             '@Contao/backend/tab_schema.html.twig',
