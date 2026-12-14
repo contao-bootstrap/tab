@@ -1,3 +1,4 @@
+{# Titles are stored input encoded and printed raw like the legacy template does, insert tags are replaced. #}
 {% if navigation %}
 <ul class="nav {{ navClass ?: 'nav-tabs' }}" role="tablist">
   {% for item in navigation.items %}
@@ -10,7 +11,7 @@
          role="button"
          aria-haspopup="true"
          aria-expanded="false">
-        {{ item.title }}
+        {{ item.title|insert_tag_raw }}
       </a>
       <div class="dropdown-menu">
         {% for child in item.items %}
@@ -21,7 +22,7 @@
            role="tab"
            aria-controls="{{ child.cssId }}"
            aria-selected="{{ child.active ? 'true' : 'false' }}">
-          {{ child.title }}
+          {{ child.title|insert_tag_raw }}
         </a>
         {% endfor %}
       </div>
@@ -35,7 +36,7 @@
          role="tab"
          aria-controls="{{ item.cssId }}"
          aria-selected="{{ item.active ? 'true' : 'false' }}">
-        {{ item.title }}
+        {{ item.title|insert_tag_raw }}
       </a>
     </li>
     {% endif %}
