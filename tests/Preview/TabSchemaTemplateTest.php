@@ -50,6 +50,33 @@ final class TabSchemaTemplateTest extends TestCase
         self::assertSame(2, substr_count($html, 'data-bs-preview-start'));
     }
 
+    public function testStaticDropdownShowsTheSelectedPaneWithoutMenu(): void
+    {
+        $html = $this->render($this->dropdownWithShownPane(), 3, ['D', 'C & E']);
+
+        self::assertMatchesRegularExpression(
+            '/data-bs-preview-dropdown="2"[^>]*>D<span class="bs-preview-tab-selection"> › C &amp; E<\/span> ▾/',
+            $html,
+        );
+        self::assertStringNotContainsString('data-bs-preview-subnav', $html);
+        self::assertStringNotContainsString('bs-preview-tabs-path', $html);
+    }
+
+    public function testInteractiveDropdownRendersItsMenuHidden(): void
+    {
+        $html = $this->render($this->dropdownWithShownPane(), 3, ['D', 'C & E'], true);
+
+        self::assertMatchesRegularExpression('/<div[^>]*data-bs-preview-subnav="2" hidden>/', $html);
+        self::assertStringContainsString('<span class="bs-preview-tab-selection"> › C &amp; E</span>', $html);
+    }
+
+    public function testDropdownWithoutShownPaneHasAnEmptySelection(): void
+    {
+        $html = $this->render($this->dropdownWithShownPane(), 1, ['A']);
+
+        self::assertStringContainsString('<span class="bs-preview-tab-selection"></span> ▾', $html);
+    }
+
     public function testStaticSchemaRendersOnlyTheShownPane(): void
     {
         $html = $this->render($this->twoPanes(), 1, ['A']);
@@ -75,6 +102,17 @@ final class TabSchemaTemplateTest extends TestCase
         self::assertStringContainsString('A &amp; B</button>', $html);
         self::assertStringContainsString('Tabs &amp; more', $html);
         self::assertStringNotContainsString('&amp;amp;', $html);
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function dropdownWithShownPane(): array
+    {
+        $pane = ['id' => 3, 'kind' => 'pane', 'title' => 'C & E', 'start' => false, 'children' => [], 'fragments' => []];
+
+        return [
+            ['id' => 1, 'kind' => 'pane', 'title' => 'A', 'start' => false, 'children' => [], 'fragments' => []],
+            ['id' => 2, 'kind' => 'dropdown', 'title' => 'D', 'start' => false, 'children' => [$pane], 'fragments' => []],
+        ];
     }
 
     /** @return list<array<string, mixed>> */

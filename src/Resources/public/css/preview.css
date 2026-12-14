@@ -24,9 +24,41 @@
     border-bottom: 1px solid var(--bs-preview-border);
 }
 
+/* The panes of a dropdown open as a menu below the dropdown button. */
+.bs-preview-tabs-navigation {
+    position: relative;
+}
+
 .bs-preview-tabs-subnav {
-    padding-top: 2px;
+    position: absolute;
+    z-index: 10;
+    flex-direction: column;
+    gap: 0;
+    min-width: 160px;
+    margin-top: 2px;
+    padding: 4px 0;
     background: var(--bs-preview-cell-bg);
+    border: 1px solid var(--bs-preview-border);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.bs-preview-tabs-subnav .bs-preview-tab {
+    border: 0;
+    padding: 4px 12px;
+    text-align: left;
+}
+
+.bs-preview-tabs-subnav .bs-preview-tab:hover {
+    background: var(--bs-preview-bg);
+}
+
+.bs-preview-tabs-subnav .bs-preview-tab.active {
+    box-shadow: inset 2px 0 0 var(--orange, #f47c00);
+}
+
+.bs-preview-tab-selection {
+    font-weight: normal;
 }
 
 .bs-preview-tab {
