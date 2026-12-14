@@ -86,7 +86,7 @@ final class NestedNavigationBuilder
         $cssId = $this->cssId($row, $wrapperId, $index++, $usedIds);
         $items = [];
 
-        foreach ($this->nestedFragments($fragment) as $child) {
+        foreach ($this->resolver->nestedFragments($fragment) as $child) {
             $childRow = $this->visibleRow($child);
             if ($childRow === null || ($childRow['type'] ?? null) !== self::TYPE_PANE) {
                 continue;
@@ -184,23 +184,6 @@ final class NestedNavigationBuilder
         }
 
         return $this->framework->getAdapter(Controller::class)->isVisibleElement($model) ? $model->row() : null;
-    }
-
-    /** @return list<ContentElementReference> */
-    private function nestedFragments(ContentElementReference $fragment): array
-    {
-        $nested   = $fragment->attributes['nestedFragments'] ?? [];
-        $children = [];
-
-        foreach (is_array($nested) ? $nested : [] as $child) {
-            if (! $child instanceof ContentElementReference) {
-                continue;
-            }
-
-            $children[] = $child;
-        }
-
-        return $children;
     }
 
     /** @param array<string, mixed> $properties */

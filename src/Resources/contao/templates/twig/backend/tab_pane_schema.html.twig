@@ -1,0 +1,11 @@
+{% trans_default_domain 'contao_default' %}
+
+<div class="bs-preview bs-preview-tab-pane">
+  <div class="bs-preview-tab-pane-head">
+    <strong style="color: {{ color }}">{{ title }}</strong>
+    {% if start %}<span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans }}</span>{% endif %}
+  </div>
+  {% for child in children %}
+    {{ bs_preview_child(child) }}
+  {% endfor %}
+</div>

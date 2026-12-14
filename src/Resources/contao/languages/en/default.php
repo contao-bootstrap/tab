@@ -22,3 +22,8 @@ $GLOBALS['TL_LANG']['CTE']['bs_tab_pane'][0]     = 'Tab';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_pane'][1]     = 'A single tab with its own content.';
 
 $GLOBALS['TL_LANG']['MSC']['bs_tab_not_migratable'] = 'Not migratable: %d tabs, %d sections';
+
+$GLOBALS['TL_LANG']['MSC']['bs_tab_start']                         = 'Start';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_hint_empty_dropdown']           = 'Dropdown "%s" contains no visible tabs';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_hint_multiple_start']           = 'Multiple start tabs - only the first one is used';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_hint_start_in_hidden_dropdown'] = 'The start tab is inside an invisible dropdown';

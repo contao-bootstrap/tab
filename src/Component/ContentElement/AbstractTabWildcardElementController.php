@@ -6,22 +6,74 @@ namespace ContaoBootstrap\Tab\Component\ContentElement;
 
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
+use Contao\CoreBundle\Fragment\Reference\ContentElementReference;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use ContaoBootstrap\Core\Helper\ColorRotate;
+use ContaoBootstrap\Core\Preview\PreviewMode;
+use ContaoBootstrap\Tab\Preview\TabHints;
+use ContaoBootstrap\Tab\Preview\TabSchemaBuilder;
+use Netzmacht\Contao\Toolkit\View\Assets\AssetsManager;
 use Override;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/** @psalm-suppress PropertyNotSetInConstructor */
+use function is_iterable;
+
+/**
+ * Base of the tab elements. The backend view renders the schema preview, or the wildcard if the schema is disabled.
+ *
+ * @psalm-import-type Hint from TabHints
+ * @psalm-suppress PropertyNotSetInConstructor
+ */
 abstract class AbstractTabWildcardElementController extends AbstractContentElementController
 {
-    public function __construct(private readonly ColorRotate $colorRotate)
-    {
+    public function __construct(
+        private readonly ColorRotate $colorRotate,
+        private readonly PreviewMode $previewMode,
+        protected readonly TabSchemaBuilder $schemaBuilder,
+        protected readonly TabHints $hints,
+        private readonly AssetsManager $assetsManager,
+    ) {
     }
 
     abstract protected function getTitle(ContentModel $model): string;
 
     abstract protected function getFrontendResponse(FragmentTemplate $template, ContentModel $model): Response;
+
+    /**
+     * @return list<Hint>
+     *
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
+    protected function getHints(ContentModel $model): array
+    {
+        return [];
+    }
+
+    /** Renders the schema of the nested panes and dropdowns. */
+    protected function getSchemaResponse(FragmentTemplate $template, ContentModel $model): Response
+    {
+        $template->setName('backend/tab_schema');
+
+        foreach ($this->schemaBuilder->build($this->nestedFragments($template)) as $key => $value) {
+            $template->set($key, $value);
+        }
+
+        $this->configureLayout($template, $model);
+
+        return $template->getResponse();
+    }
+
+    /**
+     * Sets the navigation position and orientation of the schema.
+     *
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
+    protected function configureLayout(FragmentTemplate $template, ContentModel $model): void
+    {
+        $template->set('navPosition', 'before');
+        $template->set('vertical', false);
+    }
 
     #[Override]
     final protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
@@ -30,11 +82,39 @@ abstract class AbstractTabWildcardElementController extends AbstractContentEleme
             return $this->getFrontendResponse($template, $model);
         }
 
-        // Replaced by the schema preview in a later step.
-        $template->setName('backend/tab_wildcard');
         $template->set('title', $this->getTitle($model));
         $template->set('color', $this->colorRotate->getColor('ce:' . $model->id));
+        $template->set('hints', $this->getHints($model));
 
-        return $template->getResponse();
+        if (! $this->previewMode->isSchemaEnabled()) {
+            $template->setName('backend/tab_wildcard');
+
+            return $template->getResponse();
+        }
+
+        $this->assetsManager->addStylesheets(
+            ['contao_bootstrap_core::css/preview.css', 'contao_bootstrap_tab::css/preview.css'],
+        );
+
+        $template->set('preview_interactive', $this->previewMode->isInteractive());
+
+        return $this->getSchemaResponse($template, $model);
+    }
+
+    /** @return list<ContentElementReference> */
+    protected function nestedFragments(FragmentTemplate $template): array
+    {
+        $fragments = $template->get('nested_fragments');
+        $result    = [];
+
+        foreach (is_iterable($fragments) ? $fragments : [] as $fragment) {
+            if (! $fragment instanceof ContentElementReference) {
+                continue;
+            }
+
+            $result[] = $fragment;
+        }
+
+        return $result;
     }
 }

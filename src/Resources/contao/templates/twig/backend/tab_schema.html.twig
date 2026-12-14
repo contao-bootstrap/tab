@@ -1,0 +1,81 @@
+{% trans_default_domain 'contao_default' %}
+
+{% macro button(pane, shownId) %}
+  {% set selected = pane.id == shownId %}
+  <button type="button" role="tab" class="bs-preview-tab{% if selected %} active{% endif %}" data-bs-preview-pane="{{ pane.id }}" aria-selected="{{ selected ? 'true' : 'false' }}">
+    {{- pane.title -}}
+    {%- if pane.start %} <span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans }}</span>{% endif -%}
+  </button>
+{% endmacro %}
+
+{% macro pane(pane, shownId, interactive) %}
+  {% if interactive or pane.id == shownId %}
+    <div class="bs-preview-tabs-pane" data-bs-preview-pane="{{ pane.id }}"{% if pane.id != shownId %} hidden{% endif %}>
+      {% for child in pane.fragments %}
+        {{ bs_preview_child(child) }}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% import _self as tabs %}
+
+<div class="tl_gray">
+  <span style="color: {{ color }}">{{ title }}</span>
+</div>
+{% include '@Contao/backend/_tab_hints.html.twig' with {hints: hints|default([])} only %}
+
+{% set nav %}
+  <div class="bs-preview-tabs-navigation">
+    <div class="bs-preview-tabs-nav" role="tablist">
+      {% for entry in entries %}
+        {% if entry.kind == 'dropdown' %}
+          {% set open = shownId in entry.children|map(child => child.id) %}
+          <button type="button" class="bs-preview-tab bs-preview-tab-dropdown{% if open %} active{% endif %}" data-bs-preview-dropdown="{{ entry.id }}" aria-expanded="{{ open ? 'true' : 'false' }}" aria-haspopup="true">
+            {{- entry.title }} ▾
+            {%- if entry.start %} <span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans }}</span>{% endif -%}
+          </button>
+        {% else %}
+          {{ tabs.button(entry, shownId) }}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% for entry in entries|filter(entry => entry.kind == 'dropdown') %}
+      {% set open = shownId in entry.children|map(child => child.id) %}
+      {% if open or preview_interactive %}
+        <div class="bs-preview-tabs-nav bs-preview-tabs-subnav" role="tablist" data-bs-preview-subnav="{{ entry.id }}"{% if not open %} hidden{% endif %}>
+          {% for child in entry.children %}
+            {{ tabs.button(child, shownId) }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endset %}
+
+{% set content %}
+  <div class="bs-preview-tabs-content">
+    {% if path|length > 1 %}
+      <div class="bs-preview-tabs-path">{{ path|join(' › ') }}</div>
+    {% endif %}
+    {% for entry in entries %}
+      {% if entry.kind == 'dropdown' %}
+        {% for child in entry.children %}
+          {{ tabs.pane(child, shownId, preview_interactive) }}
+        {% endfor %}
+      {% else %}
+        {{ tabs.pane(entry, shownId, preview_interactive) }}
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endset %}
+
+<div class="bs-preview bs-preview-tabs{% if vertical %} bs-preview-tabs-vertical{% endif %}{% if navPosition == 'after' %} bs-preview-tabs-after{% endif %}" data-bs-preview="tabs">
+  {% if navPosition == 'after' %}
+    {{ content }}
+    {{ nav }}
+  {% else %}
+    {{ nav }}
+    {{ content }}
+  {% endif %}
+</div>

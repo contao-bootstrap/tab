@@ -20,16 +20,40 @@ services:
         arguments:
             - '@contao.framework'
 
+    ContaoBootstrap\Tab\Preview\TabSchemaBuilder:
+        arguments:
+            - '@contao.framework'
+
+    ContaoBootstrap\Tab\Preview\DbalTabTreeSource:
+        arguments:
+            - '@database_connection'
+
+    ContaoBootstrap\Tab\Preview\TabHints:
+        arguments:
+            - '@ContaoBootstrap\Tab\Preview\DbalTabTreeSource'
+
     ContaoBootstrap\Tab\Component\ContentElement\TabWrapperElementController:
         arguments:
             - '@contao_bootstrap.core.helper.color_rotate'
+            - '@ContaoBootstrap\Core\Preview\PreviewMode'
+            - '@ContaoBootstrap\Tab\Preview\TabSchemaBuilder'
+            - '@ContaoBootstrap\Tab\Preview\TabHints'
+            - '@netzmacht.contao_toolkit.assets_manager'
             - '@ContaoBootstrap\Tab\View\Tab\NestedNavigationBuilder'
             - '@?contao_bootstrap.grid.grid_provider'
 
     ContaoBootstrap\Tab\Component\ContentElement\TabDropdownElementController:
         arguments:
             - '@contao_bootstrap.core.helper.color_rotate'
+            - '@ContaoBootstrap\Core\Preview\PreviewMode'
+            - '@ContaoBootstrap\Tab\Preview\TabSchemaBuilder'
+            - '@ContaoBootstrap\Tab\Preview\TabHints'
+            - '@netzmacht.contao_toolkit.assets_manager'
 
     ContaoBootstrap\Tab\Component\ContentElement\TabPaneElementController:
         arguments:
             - '@contao_bootstrap.core.helper.color_rotate'
+            - '@ContaoBootstrap\Core\Preview\PreviewMode'
+            - '@ContaoBootstrap\Tab\Preview\TabSchemaBuilder'
+            - '@ContaoBootstrap\Tab\Preview\TabHints'
+            - '@netzmacht.contao_toolkit.assets_manager'

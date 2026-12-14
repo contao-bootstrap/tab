@@ -18,3 +18,8 @@ $GLOBALS['TL_LANG']['CTE']['bs_tab_pane']['0']      = 'Tab';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_pane']['1']      = 'Ein einzelner Tab mit eigenem Inhalt.';
 
 $GLOBALS['TL_LANG']['MSC']['bs_tab_not_migratable'] = 'Nicht migrierbar: %d Tabs, %d Bereiche';
+
+$GLOBALS['TL_LANG']['MSC']['bs_tab_start']                         = 'Start';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_hint_empty_dropdown']           = 'Dropdown „%s“ enthält keine sichtbaren Tabs';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_hint_multiple_start']           = 'Mehrere Start-Tabs – nur der erste wird verwendet';
+$GLOBALS['TL_LANG']['MSC']['bs_tab_hint_start_in_hidden_dropdown'] = 'Der Start-Tab liegt in einem unsichtbaren Dropdown';

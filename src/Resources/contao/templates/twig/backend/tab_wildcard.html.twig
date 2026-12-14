@@ -5,3 +5,4 @@
   <br>
   <span style="color: {{ color }}">{{ title }}</span>
 </div>
+{% include '@Contao/backend/_tab_hints.html.twig' with {hints: hints|default([])} only %}

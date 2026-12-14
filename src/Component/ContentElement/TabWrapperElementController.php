@@ -7,15 +7,21 @@ namespace ContaoBootstrap\Tab\Component\ContentElement;
 use Contao\ContentModel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
+use ContaoBootstrap\Core\Attribute\AsPreviewContainer;
 use ContaoBootstrap\Core\Helper\ColorRotate;
+use ContaoBootstrap\Core\Preview\PreviewMode;
 use ContaoBootstrap\Grid\GridIterator;
 use ContaoBootstrap\Grid\GridProvider;
+use ContaoBootstrap\Tab\Preview\TabHints;
+use ContaoBootstrap\Tab\Preview\TabSchemaBuilder;
 use ContaoBootstrap\Tab\View\Tab\NestedNavigationBuilder;
+use Netzmacht\Contao\Toolkit\View\Assets\AssetsManager;
 use Override;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Response;
 
 /** @psalm-suppress PropertyNotSetInConstructor */
+#[AsPreviewContainer('bs_tab_wrapper')]
 #[AsContentElement('bs_tab_wrapper', 'bootstrap_tabs', nestedFragments: [
     'allowedTypes' => ['bs_tab_pane', 'bs_tab_dropdown'],
 ])]
@@ -23,16 +29,34 @@ final class TabWrapperElementController extends AbstractTabWildcardElementContro
 {
     public function __construct(
         ColorRotate $colorRotate,
+        PreviewMode $previewMode,
+        TabSchemaBuilder $schemaBuilder,
+        TabHints $hints,
+        AssetsManager $assetsManager,
         private readonly NestedNavigationBuilder $navigationBuilder,
         private readonly GridProvider|null $gridProvider,
     ) {
-        parent::__construct($colorRotate);
+        parent::__construct($colorRotate, $previewMode, $schemaBuilder, $hints, $assetsManager);
     }
 
     #[Override]
     protected function getTitle(ContentModel $model): string
     {
         return (string) $model->bs_tab_name;
+    }
+
+    /** {@inheritDoc} */
+    #[Override]
+    protected function getHints(ContentModel $model): array
+    {
+        return $this->hints->forElement((int) $model->id);
+    }
+
+    #[Override]
+    protected function configureLayout(FragmentTemplate $template, ContentModel $model): void
+    {
+        $template->set('navPosition', $model->bs_tab_nav_position === 'after' ? 'after' : 'before');
+        $template->set('vertical', (bool) $model->bs_grid);
     }
 
     #[Override]

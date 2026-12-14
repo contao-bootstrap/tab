@@ -8,6 +8,8 @@ use Contao\ContentModel;
 use Contao\CoreBundle\Fragment\Reference\ContentElementReference;
 use Contao\CoreBundle\Framework\ContaoFramework;
 
+use function is_array;
+
 /** Resolves the content model (row) of a content element fragment. */
 final class FragmentRowResolver
 {
@@ -31,5 +33,22 @@ final class FragmentRowResolver
     public function row(ContentElementReference $fragment): array
     {
         return $this->model($fragment)?->row() ?? [];
+    }
+
+    /** @return list<ContentElementReference> */
+    public function nestedFragments(ContentElementReference $fragment): array
+    {
+        $nested   = $fragment->attributes['nestedFragments'] ?? [];
+        $children = [];
+
+        foreach (is_array($nested) ? $nested : [] as $child) {
+            if (! $child instanceof ContentElementReference) {
+                continue;
+            }
+
+            $children[] = $child;
+        }
+
+        return $children;
     }
 }
