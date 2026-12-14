@@ -1,0 +1,171 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ContaoBootstrap\Tab\Tests\Migration;
+
+use ContaoBootstrap\Tab\Migration\LegacyTabArea;
+use ContaoBootstrap\Tab\Migration\LegacyTabAreaCollector;
+
+use function str_repeat;
+
+final class LegacyTabAreaCollectorTest extends LegacyTabAreaTestCase
+{
+    public function testCollectsSectionsBetweenSeparators(): void
+    {
+        $startId     = $this->start([['', 'One'], ['', 'Two']], data: ['customTpl' => 'ce_bs_tab_start_custom']);
+        $first       = $this->text();
+        $separatorId = $this->separator($startId);
+        $second      = $this->text();
+        $third       = $this->text();
+        $endId       = $this->end($startId);
+        $this->text();
+
+        $areas = (new LegacyTabAreaCollector($this->connection))->collect();
+
+        self::assertCount(1, $areas);
+        $area = $areas[0];
+
+        self::assertSame($startId, $area->startId);
+        self::assertSame(1, $area->pid);
+        self::assertSame('tl_article', $area->ptable);
+        self::assertSame([[$first], [$second, $third]], $area->sections);
+        self::assertSame([$separatorId], $area->separatorIds);
+        self::assertSame($endId, $area->endId);
+        self::assertSame('ce_bs_tab_start_custom', $area->customTpl);
+        self::assertTrue($area->isMigratable());
+    }
+
+    public function testLeafCountIncludesDropdownChildren(): void
+    {
+        $startId = $this->start([['', 'Tab'], ['dropdown', 'More'], ['child', 'A'], ['child', 'B']]);
+        $this->end($startId);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertSame(3, $area->leafCount());
+        self::assertCount(1, $area->sections);
+        self::assertFalse($area->isMigratable());
+    }
+
+    public function testForStartReturnsNullForOtherElements(): void
+    {
+        $textId = $this->text();
+
+        self::assertNull((new LegacyTabAreaCollector($this->connection))->forStart($textId));
+        self::assertNull((new LegacyTabAreaCollector($this->connection))->forStart(999));
+    }
+
+    public function testAreaWithoutEndIsNotMigratable(): void
+    {
+        $startId = $this->start([['', 'One']]);
+        $this->text();
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertNull($area->endId);
+        self::assertFalse($area->isMigratable());
+    }
+
+    public function testIgnoresElementsOfOtherParents(): void
+    {
+        $startId = $this->start([['', 'One']]);
+        $first   = $this->text();
+        $this->end($startId);
+        $this->text(2);
+        $this->text(1, 'tl_news');
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertSame([[$first]], $area->sections);
+        self::assertTrue($area->isMigratable());
+    }
+
+    public function testNestedAreaIsContentOfOuterSection(): void
+    {
+        $outerId  = $this->start([['', 'Outer 1'], ['', 'Outer 2']]);
+        $innerId  = $this->start([['', 'Inner 1'], ['', 'Inner 2']]);
+        $innerA   = $this->text();
+        $innerSep = $this->separator($innerId);
+        $innerB   = $this->text();
+        $innerEnd = $this->end($innerId);
+        $this->separator($outerId);
+        $outerB = $this->text();
+        $this->end($outerId);
+
+        $collector = new LegacyTabAreaCollector($this->connection);
+        $outer     = $collector->forStart($outerId);
+        $inner     = $collector->forStart($innerId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $outer);
+        self::assertInstanceOf(LegacyTabArea::class, $inner);
+        self::assertSame([[$innerId, $innerA, $innerSep, $innerB, $innerEnd], [$outerB]], $outer->sections);
+        self::assertSame([[$innerA], [$innerB]], $inner->sections);
+        self::assertTrue($outer->isMigratable());
+        self::assertTrue($inner->isMigratable());
+    }
+
+    public function testOverlappingAreasAreNotMigratable(): void
+    {
+        $outerId = $this->start([['', 'Outer 1'], ['', 'Outer 2']]);
+        $innerId = $this->start([['', 'Inner 1']]);
+        $this->text();
+        $this->separator($outerId);
+        $this->end($innerId);
+        $this->text();
+        $this->end($outerId);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($outerId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertSame(2, $area->leafCount());
+        self::assertCount(2, $area->sections);
+        self::assertFalse($area->isMigratable());
+    }
+
+    public function testStraySeparatorMakesAreaNotMigratable(): void
+    {
+        $startId = $this->start([['', 'One']]);
+        $this->text();
+        $this->end($startId);
+        $this->separator($startId);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertSame(1, $area->leafCount());
+        self::assertCount(1, $area->sections);
+        self::assertFalse($area->isMigratable());
+    }
+
+    public function testAmbiguousSortingMakesAreaNotMigratable(): void
+    {
+        $startId     = $this->start([['', 'One'], ['', 'Two']]);
+        $separatorId = $this->separator($startId);
+        $this->end($startId);
+        $this->connection->insert(
+            'tl_content',
+            ['type' => 'text', 'pid' => 1, 'ptable' => 'tl_article', 'sorting' => $this->row($separatorId)['sorting']],
+        );
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertFalse($area->isMigratable());
+    }
+
+    public function testTooLongTitleMakesAreaNotMigratable(): void
+    {
+        $startId = $this->start([['', str_repeat('a', 256)]]);
+        $this->end($startId);
+
+        $area = (new LegacyTabAreaCollector($this->connection))->forStart($startId);
+
+        self::assertInstanceOf(LegacyTabArea::class, $area);
+        self::assertSame(1, $area->leafCount());
+        self::assertFalse($area->isMigratable());
+    }
+}

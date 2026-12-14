@@ -20,3 +20,5 @@ $GLOBALS['TL_LANG']['CTE']['bs_tab_dropdown'][0] = 'Tab dropdown';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_dropdown'][1] = 'Dropdown menu inside the tab navigation.';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_pane'][0]     = 'Tab';
 $GLOBALS['TL_LANG']['CTE']['bs_tab_pane'][1]     = 'A single tab with its own content.';
+
+$GLOBALS['TL_LANG']['MSC']['bs_tab_not_migratable'] = 'Not migratable: %d tabs, %d sections';

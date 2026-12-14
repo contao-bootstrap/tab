@@ -6,6 +6,16 @@ services:
         arguments:
             - '@database_connection'
 
+    ContaoBootstrap\Tab\Migration\LegacyTabAreaCollector:
+        arguments:
+            - '@database_connection'
+
+    ContaoBootstrap\Tab\Migration\TabWrapperMigration:
+        arguments:
+            - '@database_connection'
+            - '@ContaoBootstrap\Tab\Migration\LegacyTabAreaCollector'
+            - '%contao_bootstrap.tab.enable_wrapper_migration%'
+
     ContaoBootstrap\Tab\View\Tab\NestedNavigationBuilder:
         arguments:
             - '@contao.framework'

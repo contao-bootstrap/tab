@@ -40,6 +40,8 @@ services:
             - '@contao_bootstrap.tab.tab_registry'
             - '@netzmacht.contao_toolkit.repository_manager'
             - '@?contao_bootstrap.grid.grid_provider'
+            - '@ContaoBootstrap\Tab\Migration\LegacyTabAreaCollector'
+            - '%contao_bootstrap.tab.enable_wrapper_migration%'
 
     ContaoBootstrap\Tab\EventListener\Hook\RegisterFixContentParentRelationsFixerListener:
         arguments:

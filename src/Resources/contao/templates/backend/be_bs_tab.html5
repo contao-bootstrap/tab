@@ -5,4 +5,7 @@
     <span<?php if ($this->color): ?> style="color: <?= $this->color; ?>"<?php endif ?>><?= $this->name ?><?php if ($this->title): ?>: <?php endif ?></span>
     <?= implode(' &raquo; ', $this->title) ?>
 </span>
+<?php if ($this->notice): ?>
+<br><span class="tl_red"><?= $this->notice ?></span>
+<?php endif; ?>
 <?php endif; ?>
