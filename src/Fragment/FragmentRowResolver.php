@@ -23,7 +23,7 @@ final class FragmentRowResolver
         $model = $fragment->getContentModel();
 
         if (! $model instanceof ContentModel) {
-            $model = $this->framework->getAdapter(ContentModel::class)->findById($model);
+            $model = $this->framework->getAdapter(ContentModel::class)->findByPk($model);
         }
 
         return $model instanceof ContentModel ? $model : null;

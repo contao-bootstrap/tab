@@ -11,12 +11,14 @@ use ContaoBootstrap\Tab\View\Tab\Navigation;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
+use Twig\Extension\EscaperExtension;
 use Twig\Loader\FilesystemLoader;
 use Twig\Runtime\EscaperRuntime;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 use function assert;
+use function class_exists;
 use function is_string;
 use function ob_get_clean;
 use function ob_start;
@@ -116,7 +118,12 @@ final class NavigationMarkupRegressionTest extends TestCase
         $loader->addPath(self::TEMPLATES . '/twig', 'Contao');
 
         $twig = new Environment($loader);
-        $twig->getRuntime(EscaperRuntime::class)->addSafeClass(HtmlAttributes::class, ['html']);
+        // The escaper runtime exists since Twig 3.10, Contao 5.3 allows Twig 3.8.
+        if (class_exists(EscaperRuntime::class)) {
+            $twig->getRuntime(EscaperRuntime::class)->addSafeClass(HtmlAttributes::class, ['html']);
+        } else {
+            $twig->getExtension(EscaperExtension::class)->addSafeClass(HtmlAttributes::class, ['html']);
+        }
         $twig->addFunction(
             new TwigFunction(
                 'attrs',
