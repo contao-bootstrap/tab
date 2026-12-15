@@ -9,6 +9,8 @@ Unreleased
  - New content elements `bs_tab_wrapper`, `bs_tab_dropdown` and `bs_tab_pane`. Tabs are created as nested elements
    instead of start, separator and end elements.
  - Bundle configuration option `enable_legacy_elements` (default: `true`) to disable the legacy content elements.
+ - The children of the panes in the backend schema (`backend/tab_schema`, `backend/tab_pane_schema`) are rendered in
+   the `pane_child` block, so it can be overridden.
  - Bundle configuration option `enable_wrapper_migration` (default: `false`) to migrate the legacy tab areas to nested
    elements. Areas where the number of tabs doesn't match the number of content sections are not migrated. Their
    start element shows a notice in the backend.

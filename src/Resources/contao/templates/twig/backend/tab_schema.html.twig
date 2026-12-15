@@ -6,16 +6,6 @@
   </button>
 {% endmacro %}
 
-{% macro pane(pane, shownId, renderAll) %}
-  {% if renderAll or pane.id == shownId %}
-    <div class="bs-preview-tabs-pane" data-bs-preview-pane="{{ pane.id }}"{% if pane.id != shownId %} hidden{% endif %}>
-      {% for child in pane.fragments %}
-        {{ bs_preview_child(child) }}
-      {% endfor %}
-    </div>
-  {% endif %}
-{% endmacro %}
-
 {% import _self as tabs %}
 
 <div class="tl_gray">
@@ -54,15 +44,18 @@
 
 {% set render_panes = preview_interactive or render_all_panes|default(false) %}
 
+{# The panes of the dropdowns are part of the content as well. #}
+{% set panes = entries|reduce((carry, entry) => carry|merge(entry.kind == 'dropdown' ? entry.children : [entry]), []) %}
+
 {% set content %}
   <div class="bs-preview-tabs-content">
-    {% for entry in entries %}
-      {% if entry.kind == 'dropdown' %}
-        {% for child in entry.children %}
-          {{ tabs.pane(child, shownId, render_panes) }}
-        {% endfor %}
-      {% else %}
-        {{ tabs.pane(entry, shownId, render_panes) }}
+    {% for pane in panes %}
+      {% if render_panes or pane.id == shownId %}
+        <div class="bs-preview-tabs-pane" data-bs-preview-pane="{{ pane.id }}"{% if pane.id != shownId %} hidden{% endif %}>
+          {% for fragment in pane.fragments %}
+            {% block pane_child %}{{ bs_preview_child(fragment) }}{% endblock %}
+          {% endfor %}
+        </div>
       {% endif %}
     {% endfor %}
   </div>

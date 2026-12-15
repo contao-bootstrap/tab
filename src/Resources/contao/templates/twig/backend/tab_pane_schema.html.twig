@@ -3,7 +3,7 @@
     <strong style="color: {{ color }}">{{ title }}</strong>
     {% if start %}<span class="bs-preview-badge">{{ 'MSC.bs_tab_start'|trans({}, 'contao_default') }}</span>{% endif %}
   </div>
-  {% for child in children %}
-    {{ bs_preview_child(child) }}
+  {% for fragment in children %}
+    {% block pane_child %}{{ bs_preview_child(fragment) }}{% endblock %}
   {% endfor %}
 </div>
