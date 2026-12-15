@@ -17,6 +17,7 @@ Unreleased
 
 ### Changed
 
+ - Require PHP 8.3, as the core bundle does.
  - The outer element of `bs_tab_wrapper` uses the CSS class `content-bs-tab-wrapper` (Contao 5 content element
    markup). Navigation, dropdowns, `tab-content` and `tab-pane` markup and the ids of migrated tabs are unchanged.
 
