@@ -17,24 +17,12 @@
                 <referencedMethod name="Doctrine\DBAL\Schema\AbstractSchemaManager::listTableColumns"/>
             </errorLevel>
         </DeprecatedMethod>
-        <DocblockTypeContradiction>
-            <errorLevel type="suppress">
-                <!-- StringUtil::decodeEntities() returns string in Contao 5.3.0 only, later string or array. -->
-                <file name="src/Preview/PlainText.php"/>
-            </errorLevel>
-        </DocblockTypeContradiction>
         <InternalMethod>
             <errorLevel type="suppress">
                 <!-- Reported with Contao 5.3.0 only. The methods are the public API of the contao.framework service. -->
                 <referencedMethod name="Contao\CoreBundle\Framework\ContaoFramework::getAdapter"/>
             </errorLevel>
         </InternalMethod>
-        <RedundantConditionGivenDocblockType>
-            <errorLevel type="suppress">
-                <!-- StringUtil::decodeEntities() returns string in Contao 5.3.0 only, later string or array. -->
-                <file name="src/Preview/PlainText.php"/>
-            </errorLevel>
-        </RedundantConditionGivenDocblockType>
         <UndefinedMagicPropertyFetch>
             <errorLevel type="suppress">
                 <referencedProperty name="Contao\DataContainer::$currentPid"/>

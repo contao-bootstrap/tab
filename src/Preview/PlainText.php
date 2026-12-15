@@ -14,6 +14,12 @@ use function is_string;
  */
 final class PlainText
 {
+    /**
+     * StringUtil::decodeEntities() returns a string in Contao 5.3.0 only, later a string or an array.
+     *
+     * @psalm-suppress RedundantConditionGivenDocblockType
+     * @psalm-suppress DocblockTypeContradiction
+     */
     public static function fromInputEncoded(string $value): string
     {
         $decoded = StringUtil::decodeEntities($value);
