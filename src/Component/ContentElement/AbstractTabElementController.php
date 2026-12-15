@@ -40,6 +40,7 @@ abstract class AbstractTabElementController extends AbstractContentElementContro
     protected function renderContentBackendView(
         ContentModel|null $start,
         NavigationIterator|null $iterator = null,
+        string|null $notice = null,
     ): Response {
         return $this->renderResponse(
             'fe:be_bs_tab',
@@ -49,9 +50,20 @@ abstract class AbstractTabElementController extends AbstractContentElementContro
                 'error'   => ! $start
                     ? $this->translator->trans('ERR.bsTabParentMissing', [], 'contao_default')
                     : null,
-                'title' => $iterator ? $iterator->currentTitle() : [],
+                'title'  => $iterator ? $iterator->currentTitle() : [],
+                'notice' => $notice,
             ],
         );
+    }
+
+    /**
+     * Translate a message of the contao_default domain.
+     *
+     * @param list<string|int> $parameters
+     */
+    protected function translate(string $messageId, array $parameters = []): string
+    {
+        return $this->translator->trans($messageId, $parameters, 'contao_default');
     }
 
     /**

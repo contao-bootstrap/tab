@@ -2,6 +2,9 @@
 <psalm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://getpsalm.org/schema/config" errorLevel="3" hideExternalErrors="true" findUnusedCode="false" xsi:schemaLocation="https://getpsalm.org/schema/config https://getpsalm.org/schema/config" findUnusedBaselineEntry="false" findUnusedIssueHandlerSuppression="false">
     <projectFiles>
         <directory name="src"/>
+        <ignoreFiles>
+            <file name="src/DependencyInjection/Configuration.php"/>
+        </ignoreFiles>
     </projectFiles>
 
     <issueHandlers>
@@ -14,6 +17,12 @@
                 <referencedMethod name="Doctrine\DBAL\Schema\AbstractSchemaManager::listTableColumns"/>
             </errorLevel>
         </DeprecatedMethod>
+        <InternalMethod>
+            <errorLevel type="suppress">
+                <!-- Reported with Contao 5.3.0 only. The methods are the public API of the contao.framework service. -->
+                <referencedMethod name="Contao\CoreBundle\Framework\ContaoFramework::getAdapter"/>
+            </errorLevel>
+        </InternalMethod>
         <UndefinedMagicPropertyFetch>
             <errorLevel type="suppress">
                 <referencedProperty name="Contao\DataContainer::$currentPid"/>

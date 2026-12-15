@@ -1,0 +1,7 @@
+{% if hints %}
+  <ul class="bs-preview-tabs-hints">
+    {% for hint in hints %}
+      <li>{{ hint.key|trans(hint.args, 'contao_default') }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}

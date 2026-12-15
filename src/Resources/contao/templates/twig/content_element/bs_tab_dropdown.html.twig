@@ -1,0 +1,4 @@
+{# The dropdown itself is rendered as part of the navigation, only the panes are printed. #}
+{% for fragment in nested_fragments %}
+  {{ content_element(fragment) }}
+{% endfor %}

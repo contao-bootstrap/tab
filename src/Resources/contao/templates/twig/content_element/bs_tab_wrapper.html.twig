@@ -1,0 +1,25 @@
+{% extends "@Contao/content_element/_base.html.twig" %}
+
+{% block content %}
+  {% set nav %}{% include '@Contao/component/_bs_tab_nav.html.twig' with {navigation: navigation, navClass: navClass} only %}{% endset %}
+
+  {% if gridRow %}<div class="{{ gridRow }}"><div class="{{ gridFirst }}">{% endif %}
+
+  {% if navPosition != 'after' %}
+    {{ nav }}
+    {% if gridRow %}</div><div class="{{ gridSecond }}">{% endif %}
+  {% endif %}
+
+  <div class="tab-content{% if contentClass %} {{ contentClass }}{% endif %}">
+    {% for fragment in nested_fragments %}
+      {{ content_element(fragment) }}
+    {% endfor %}
+  </div>
+
+  {% if navPosition == 'after' %}
+    {% if gridRow %}</div><div class="{{ gridSecond }}">{% endif %}
+    {{ nav }}
+  {% endif %}
+
+  {% if gridRow %}</div></div>{% endif %}
+{% endblock %}

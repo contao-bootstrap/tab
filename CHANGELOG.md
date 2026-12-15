@@ -4,6 +4,37 @@ Changelog
 Unreleased
 ----------
 
+### Added
+
+ - New content elements `bs_tab_wrapper`, `bs_tab_dropdown` and `bs_tab_pane`. Tabs are created as nested elements
+   instead of start, separator and end elements.
+ - Bundle configuration option `enable_legacy_elements` (default: `true`) to disable the legacy content elements.
+ - The children of the panes in the backend schema (`backend/tab_schema`, `backend/tab_pane_schema`) are rendered in
+   the `pane_child` block, so it can be overridden.
+ - Bundle configuration option `enable_wrapper_migration` (default: `false`) to migrate the legacy tab areas to nested
+   elements. Areas where the number of tabs doesn't match the number of content sections are not migrated. Their
+   start element shows a notice in the backend.
+
+### Changed
+
+ - Require PHP 8.3, as the core bundle does.
+ - The outer element of `bs_tab_wrapper` uses the CSS class `content-bs-tab-wrapper` (Contao 5 content element
+   markup). Navigation, dropdowns, `tab-content` and `tab-pane` markup and the ids of migrated tabs are unchanged.
+
+### Deprecated
+
+ - Legacy content elements `bs_tab_start`, `bs_tab_separator` and `bs_tab_end` are deprecated.
+   Use `bs_tab_wrapper`, `bs_tab_dropdown` and `bs_tab_pane` instead.
+
+### Upgrade notes
+
+ - **Custom templates get lost when migrating.** The new elements use new templates. The migration removes the
+   custom template (`customTpl`) of each migrated start element and lists the affected elements in its result.
+   Global template overrides of `ce_bs_tab_start`, `ce_bs_tab_separator`, `ce_bs_tab_end` and `bs_tab_nav` don't
+   apply to migrated tabs anymore. Port your adjustments to the new templates manually.
+ - Only disable `enable_legacy_elements` after all legacy tab areas are migrated. Legacy elements are not rendered
+   anymore otherwise.
+
 3.0.7 (2026-12-08)
 ------------------
 
